@@ -1,0 +1,46 @@
+.modal-loom:not(.is-dialogue-page-2) .bubble-right,
+.modal-loom.is-dialogue-page-2 .bubble-left {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loom-dialogue-controls {
+  position: absolute;
+  left: 50%;
+  bottom: -64px;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.loom-dialogue-indicator {
+  min-width: 44px;
+  color: rgba(255, 250, 244, 0.94);
+  font-size: 14px;
+  text-align: center;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
+}
+
+#btn-loom-next {
+  min-width: 128px;
+}
+
+@media (max-width: 560px) {
+  .loom-dialogue-controls {
+    bottom: -58px;
+    gap: 8px;
+  }
+
+  .loom-dialogue-controls .pill-btn {
+    padding: 6px 14px;
+    font-size: 15px;
+  }
+
+  .modal-back-btn {
+    right: 16px;
+  }
+}

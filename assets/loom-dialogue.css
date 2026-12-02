@@ -1,5 +1,5 @@
-.modal-loom:not(.is-dialogue-page-2) .bubble-right,
-.modal-loom.is-dialogue-page-2 .bubble-left {
+.modal-loom:not(.is-dialogue-grandma) .bubble-right,
+.modal-loom.is-dialogue-grandma .bubble-left {
   visibility: hidden;
   opacity: 0;
   pointer-events: none;

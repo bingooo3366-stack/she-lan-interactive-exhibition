@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>She Heritage Craft Desk — Interactive 3D Exhibition</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233a231c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23ebd4b0' stroke-width='2.5'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Crafty+Girls&family=Long+Cang&family=Ma+Shan+Zheng&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @font-face {
+        font-family: 'Crafty Girls';
+        src: url('./fonts/CraftyGirls-Regular.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-4SmLW625.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BkkUJ2GI.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- 3D WebGL Viewport -->
+      <div id="canvas-container"></div>
+
+      <!-- Opening Splash & Pixel Flower Loader -->
+      <div id="loading-overlay" class="loading-overlay">
+        <div class="splash-center">
+          <div id="pixel-flower-host" class="pixel-flower-host" role="button" tabindex="0" aria-label="Enter experience"></div>
+          <div class="splash-action-slot">
+            <div id="splash-loading-status" class="splash-loading-status">
+              <span data-i18n="splashLoading">Loading</span>
+              <span id="loading-percent" class="splash-percent">0%</span>
+            </div>
+            <button id="btn-enter" class="splash-enter-btn" type="button" data-i18n="splashEnter" disabled>
+              ENTER
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Navigation Chrome (matches Frame 123.pdf) -->
+      <header class="top-nav">
+        <div class="nav-left">
+          <button id="btn-about" class="nav-link" type="button" data-i18n="navAbout">About</button>
+          <button id="btn-language" class="nav-link" type="button" data-i18n="navLanguage">Language</button>
+        </div>
+        <div class="nav-right">
+          <button id="btn-sound" class="sound-btn is-muted" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+            <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="22" y1="9" x2="16" y2="15"></line>
+              <line x1="16" y1="9" x2="22" y2="15"></line>
+            </svg>
+            <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Floating Hover Label -->
+      <div id="hover-label" class="hover-label" aria-hidden="true"></div>
+
+      <!-- Subtle Glowing Light-Spot Markers (光点) shown on hover over non-animated desk props -->
+      <div id="hotspot-glows" class="hotspot-glows" aria-hidden="true"></div>
+
+      <!-- Focused View HUD (GO BACK button only — secondary text hint removed per client feedback) -->
+      <div id="focus-hud" class="focus-hud" aria-hidden="true">
+        <button id="btn-focus-back" class="pill-btn" type="button" data-i18n="goBack">GO BACK</button>
+      </div>
+
+      <!-- Interaction 1: Minimal controls bar for the standing 3D book (content renders directly on the 3D pages!) -->
+      <div id="book-overlay" class="book-overlay" aria-hidden="true">
+        <div class="book-controls-bar">
+          <button id="btn-book-back" class="pill-btn" type="button" data-i18n="goBack">GO BACK</button>
+          <div class="book-pager">
+            <button id="btn-book-prev" class="book-page-btn" type="button" aria-label="Previous spread">‹</button>
+            <span id="book-page-indicator" class="book-page-indicator">1 / 2</span>
+            <button id="btn-book-next" class="book-page-btn" type="button" aria-label="Next spread">›</button>
+          </div>
+          <span class="book-controls-hint" data-i18n="bookClickHint">Click page to turn</span>
+        </div>
+      </div>
+
+      <!-- Interaction 2, 3, 4: Parchment Filmstrip Modal (matches Frame 123.pdf rows 2-4) -->
+      <div id="filmstrip-modal" class="filmstrip-modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="filmstrip-backdrop" id="filmstrip-backdrop"></div>
+        <div class="filmstrip-band" style="background-image: url('./assets/ui/filmstrip-bg.png')">
+          <div class="filmstrip-inner">
+            <!-- Loom Content (Interaction 2) -->
+            <div id="modal-loom" class="modal-scene modal-loom">
+              <div class="loom-left-group">
+                <img class="cutout-girls" src="./assets/ui/loom-girls.png" alt="Young She women in phoenix crowns" />
+                <div class="speech-bubble bubble-left">
+                  <p data-i18n="loomGirlsLine"></p>
+                </div>
+              </div>
+              <div class="loom-right-group">
+                <div class="speech-bubble bubble-right">
+                  <p data-i18n="loomGrandmaLine"></p>
+                </div>
+                <img class="cutout-grandma" src="./assets/ui/loom-grandma.png" alt="She grandmother waving" />
+              </div>
+            </div>
+
+            <!-- Phoenix Crown Content (Interaction 3) -->
+            <div id="modal-crown" class="modal-scene modal-crown">
+              <div class="crown-text-col">
+                <p class="crown-quote" data-i18n="crownQuote"></p>
+              </div>
+              <div class="crown-visual-col">
+                <img class="cutout-crown-woman" src="./assets/ui/crown-woman.png" alt="She woman wearing phoenix crown" />
+              </div>
+            </div>
+
+            <!-- Opera Stage Content (Interaction 4) -->
+            <div id="modal-stage" class="modal-scene modal-stage">
+              <div class="stage-photo-col">
+                <img class="stage-photo" src="./assets/ui/stage-photo.png" alt="Traditional She ancestral opera stage" />
+              </div>
+              <div class="stage-info-col">
+                <div class="stage-info-body">
+                  <h2 class="stage-title" data-i18n="stageTitle"></h2>
+                  <p class="stage-desc" data-i18n="stageDesc"></p>
+                  <div class="stage-audio-bar">
+                    <button id="btn-stage-play" class="stage-play-btn" type="button" aria-label="Play or pause music">
+                      <span class="play-icon">▶</span>
+                      <span class="pause-icon">❚❚</span>
+                    </button>
+                    <div class="stage-audio-meta">
+                      <span class="stage-audio-label" data-i18n="stageAudioLabel"></span>
+                      <div id="stage-waveform" class="stage-waveform">
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-modal-back" class="pill-btn modal-back-btn" type="button" data-i18n="goBack">GO BACK</button>
+        </div>
+      </div>
+
+      <!-- About Modal -->
+      <div id="about-modal" class="about-modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="about-backdrop" id="about-backdrop"></div>
+        <div class="about-card">
+          <h2 class="about-title" data-i18n="aboutTitle"></h2>
+          <p class="about-desc" data-i18n="aboutDesc"></p>
+          <ul class="about-guide">
+            <li data-i18n="aboutPoint1"></li>
+            <li data-i18n="aboutPoint2"></li>
+            <li data-i18n="aboutPoint3"></li>
+            <li data-i18n="aboutPoint4"></li>
+          </ul>
+          <button id="btn-about-close" class="pill-btn pill-btn-dark" type="button" data-i18n="goBack">GO BACK</button>
+        </div>
+      </div>
+
+      <!-- Subtle Bottom Exploration Dock -->
+      <footer id="bottom-hint" class="bottom-hint">
+        <span data-i18n="exploreHint"></span>
+      </footer>
+    </div>
+
+  </body>
+</html>

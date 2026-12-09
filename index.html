@@ -16,6 +16,12 @@
       rel="stylesheet"
     />
     <style>
+      .about-card {
+        max-height: 90vh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+
       @font-face {
         font-family: 'Crafty Girls';
         src: url('./fonts/CraftyGirls-Regular.woff2') format('woff2');
@@ -168,12 +174,6 @@
         <div class="about-card">
           <h2 class="about-title" data-i18n="aboutTitle"></h2>
           <p class="about-desc" data-i18n="aboutDesc"></p>
-          <ul class="about-guide">
-            <li data-i18n="aboutPoint1"></li>
-            <li data-i18n="aboutPoint2"></li>
-            <li data-i18n="aboutPoint3"></li>
-            <li data-i18n="aboutPoint4"></li>
-          </ul>
           <button id="btn-about-close" class="pill-btn pill-btn-dark" type="button" data-i18n="goBack">GO BACK</button>
         </div>
       </div>
